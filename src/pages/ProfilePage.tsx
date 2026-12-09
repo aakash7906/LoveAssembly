@@ -8,6 +8,7 @@ import {
   Mail,
   MapPin,
   Pencil,
+  ShieldCheck,
   User,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -147,7 +148,7 @@ export function ProfilePage() {
           {/* Contact & Directions */}
           <Link
             to="/visit"
-            className="flex items-center justify-between gap-3 p-4 transition-colors hover:bg-muted/60 last:rounded-b-xl"
+            className="flex items-center justify-between gap-3 p-4 transition-colors hover:bg-muted/60"
           >
             <div className="flex min-w-0 items-center gap-3.5">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-blue-soft text-brand-blue">
@@ -157,6 +158,25 @@ export function ProfilePage() {
                 <p className="font-bold text-secondary">Contact &amp; Directions</p>
                 <p className="truncate text-xs text-muted-foreground">
                   {CHURCH_INFO.addressLine1} • {CHURCH_INFO.adminEmail}
+                </p>
+              </div>
+            </div>
+            <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+          </Link>
+
+          {/* Church Admin Panel */}
+          <Link
+            to="/admin"
+            className="flex items-center justify-between gap-3 p-4 transition-colors hover:bg-muted/60 last:rounded-b-xl"
+          >
+            <div className="flex min-w-0 items-center gap-3.5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-red-soft text-primary">
+                <ShieldCheck className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="font-bold text-secondary">Church Admin Panel</p>
+                <p className="truncate text-xs text-muted-foreground">
+                  Manage events, prayers, donations &amp; members
                 </p>
               </div>
             </div>

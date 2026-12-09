@@ -4,7 +4,7 @@ import { ServiceCard } from '@/components/church/ServiceCard'
 import { ZoomRequestModal } from '@/components/church/ZoomRequestModal'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Tabs } from '@/components/ui/tabs'
+import { CustomSelect } from '@/components/ui/select'
 import { CHURCH_SERVICES } from '@/data/churchData'
 import type { ServiceCategory } from '@/types/church'
 
@@ -29,7 +29,7 @@ export function ServicesPage() {
   }, [filter, query])
 
   return (
-    <div className="space-y-10 pb-16">
+    <div className="space-y-5 pb-12 sm:space-y-8 sm:pb-16">
       <section className="hero-surface py-6 sm:py-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-3">
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -41,19 +41,8 @@ export function ServicesPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 space-y-6">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <Tabs
-            value={filter}
-            onChange={setFilter}
-            options={[
-              { value: 'all', label: 'All Gatherings' },
-              { value: 'weekly', label: 'Weekly' },
-              { value: 'monthly', label: 'Monthly Special' },
-              { value: 'online', label: 'Online Zoom' },
-            ]}
-          />
-
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 space-y-5">
+        <div className="grid gap-3 md:flex md:items-center md:justify-between">
           <div className="relative w-full md:w-72">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
@@ -64,6 +53,19 @@ export function ServicesPage() {
               aria-label="Search services"
             />
           </div>
+
+          <CustomSelect
+            value={filter}
+            onValueChange={(val) => setFilter(val as ServiceFilter)}
+            className="md:w-56"
+            ariaLabel="Filter gatherings by category"
+            options={[
+              { value: 'all', label: 'All Gatherings' },
+              { value: 'weekly', label: 'Weekly Services' },
+              { value: 'monthly', label: 'Monthly Special' },
+              { value: 'online', label: 'Online Zoom' },
+            ]}
+          />
         </div>
 
         {filteredServices.length === 0 ? (

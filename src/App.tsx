@@ -1,10 +1,20 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { AdminLayout } from '@/components/admin/AdminLayout'
 import { DesktopDeviceFrame } from '@/components/layout/DesktopDeviceFrame'
 import { Layout } from '@/components/layout/Layout'
 import { OnboardingScreen } from '@/components/onboarding/OnboardingScreen'
+import { RoleSelectScreen } from '@/components/onboarding/RoleSelectScreen'
 import { SplashScreen } from '@/components/onboarding/SplashScreen'
 import { AboutPage } from '@/pages/AboutPage'
+import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage'
+import { AdminDonationsPage } from '@/pages/admin/AdminDonationsPage'
+import { AdminEventsPage } from '@/pages/admin/AdminEventsPage'
+import { AdminMembersPage } from '@/pages/admin/AdminMembersPage'
+import { AdminMorePage } from '@/pages/admin/AdminMorePage'
+import { AdminPrayersPage } from '@/pages/admin/AdminPrayersPage'
+import { AdminReportsPage } from '@/pages/admin/AdminReportsPage'
+import { AdminSermonsPage } from '@/pages/admin/AdminSermonsPage'
 import { EventsPage } from '@/pages/EventsPage'
 import { GalleryPage } from '@/pages/GalleryPage'
 import { GivePage } from '@/pages/GivePage'
@@ -14,7 +24,7 @@ import { ServiceDetailPage } from '@/pages/ServiceDetailPage'
 import { ServicesPage } from '@/pages/ServicesPage'
 import { VisitPage } from '@/pages/VisitPage'
 
-type IntroStage = 'splash' | 'onboarding' | 'app'
+type IntroStage = 'splash' | 'onboarding' | 'role' | 'app'
 
 export function App() {
   const [stage, setStage] = useState<IntroStage>('splash')
@@ -32,8 +42,13 @@ export function App() {
   }
 
   const handleOnboardingComplete = () => {
-    if (window.location.pathname !== '/') {
-      window.history.replaceState(null, '', '/')
+    setStage('role')
+  }
+
+  const handleRoleSelect = (role: 'user' | 'admin') => {
+    const targetPath = role === 'admin' ? '/admin' : '/'
+    if (window.location.pathname !== targetPath) {
+      window.history.replaceState(null, '', targetPath)
     }
     setStage('app')
   }
@@ -54,6 +69,14 @@ export function App() {
     )
   }
 
+  if (stage === 'role') {
+    return (
+      <DesktopDeviceFrame>
+        <RoleSelectScreen onSelectRole={handleRoleSelect} />
+      </DesktopDeviceFrame>
+    )
+  }
+
   return (
     <BrowserRouter>
       <Routes>
@@ -67,8 +90,21 @@ export function App() {
           <Route path="/visit" element={<VisitPage />} />
           <Route path="/give" element={<GivePage />} />
           <Route path="/profile" element={<ProfilePage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
+
+        {/* Church Admin Panel Routes */}
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminDashboardPage />} />
+          <Route path="prayers" element={<AdminPrayersPage />} />
+          <Route path="donations" element={<AdminDonationsPage />} />
+          <Route path="events" element={<AdminEventsPage />} />
+          <Route path="sermons" element={<AdminSermonsPage />} />
+          <Route path="members" element={<AdminMembersPage />} />
+          <Route path="reports" element={<AdminReportsPage />} />
+          <Route path="more" element={<AdminMorePage />} />
+        </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   )

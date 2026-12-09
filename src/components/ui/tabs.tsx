@@ -29,7 +29,7 @@ export function Tabs<T extends string>({ options, value, onChange, className }: 
             aria-selected={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              'rounded-md px-4 py-2 text-sm font-semibold transition-all cursor-pointer',
+              'rounded-md px-3 py-2 text-xs font-semibold whitespace-nowrap transition-all cursor-pointer sm:px-4 sm:text-sm',
               active
                 ? 'bg-primary text-primary-foreground shadow-xs'
                 : 'text-muted-foreground hover:text-foreground',

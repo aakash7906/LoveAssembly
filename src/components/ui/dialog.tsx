@@ -26,7 +26,7 @@ export function Dialog({ open, onClose, title, description, children, className 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-inverted/75 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-inverted/75 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label={title ?? 'Dialog'}
@@ -34,7 +34,7 @@ export function Dialog({ open, onClose, title, description, children, className 
     >
       <div
         className={cn(
-          'relative w-full max-w-lg rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-2xl max-h-[90vh] overflow-y-auto',
+          'relative my-auto w-full max-w-lg rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-2xl',
           className,
         )}
         onClick={(e) => e.stopPropagation()}

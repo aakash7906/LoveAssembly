@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { ZoomIn } from 'lucide-react'
 import { GalleryLightbox } from '@/components/church/GalleryLightbox'
-import { Tabs } from '@/components/ui/tabs'
+import { CustomSelect } from '@/components/ui/select'
 import { GALLERY_PHOTOS } from '@/data/churchData'
 import type { GalleryCategory, GalleryPhoto } from '@/types/church'
 
@@ -15,7 +15,7 @@ export function GalleryPage() {
   }, [category])
 
   return (
-    <div className="space-y-10 pb-16">
+    <div className="space-y-5 pb-12 sm:space-y-8 sm:pb-16">
       <section className="hero-surface py-6 sm:py-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-3">
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -27,10 +27,12 @@ export function GalleryPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 space-y-6">
-        <Tabs
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 space-y-5">
+        <CustomSelect
           value={category}
-          onChange={setCategory}
+          onValueChange={(val) => setCategory(val as GalleryCategory)}
+          className="md:w-60"
+          ariaLabel="Filter gallery photos by category"
           options={[
             { value: 'all', label: 'All Photos' },
             { value: 'worship', label: 'Worship' },

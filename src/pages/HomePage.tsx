@@ -234,7 +234,7 @@ export function HomePage() {
           </div>
           <Link
             to="/about"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-primary hover:underline"
           >
             About Us <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -281,13 +281,10 @@ export function HomePage() {
             <h2 className="text-lg font-bold text-secondary sm:text-xl">
               Services &amp; Gatherings
             </h2>
-            <p className="text-xs text-muted-foreground sm:text-sm">
-              In person at 955 Wilson Ave or online via Zoom.
-            </p>
           </div>
           <Link
             to="/services"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-primary hover:underline"
           >
             All Services <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -296,9 +293,10 @@ export function HomePage() {
         <Tabs
           value={scheduleTab}
           onChange={setScheduleTab}
+          className="grid w-full grid-cols-2 sm:inline-flex sm:w-auto"
           options={[
             { value: 'weekly', label: 'Weekly Services' },
-            { value: 'special', label: 'Monthly & Special Nights' },
+            { value: 'special', label: 'Monthly & Special' },
           ]}
         />
 
@@ -326,7 +324,7 @@ export function HomePage() {
           </div>
           <Link
             to="/gallery"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-primary hover:underline"
           >
             Full Gallery <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -368,18 +366,26 @@ export function HomePage() {
             <p className="text-sm text-inverted-foreground/85">
               Sunday worship replays and sermons on our YouTube channel.
             </p>
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="grid grid-cols-2 gap-2 pt-1 sm:flex sm:flex-wrap sm:gap-3">
               <a
                 href={CHURCH_INFO.youtubeSubscribeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="w-full sm:w-auto"
               >
-                <Button>
-                  <PlayCircle className="h-4 w-4" /> Subscribe on YouTube
+                <Button size="sm" className="w-full px-3 text-xs sm:h-11 sm:px-5 sm:text-sm">
+                  <PlayCircle className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                  <span className="truncate">Watch YouTube</span>
                 </Button>
               </a>
-              <Link to="/give">
-                <Button variant="outline-inverted">Giving &amp; Tax Receipts</Button>
+              <Link to="/give" className="w-full sm:w-auto">
+                <Button
+                  size="sm"
+                  variant="outline-inverted"
+                  className="w-full px-3 text-xs sm:h-11 sm:px-5 sm:text-sm"
+                >
+                  <span className="truncate">Giving &amp; Receipts</span>
+                </Button>
               </Link>
             </div>
           </div>
@@ -440,15 +446,20 @@ export function HomePage() {
                 <span>{CHURCH_INFO.fullAddress}</span>
               </p>
             </div>
-            <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+            <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-row">
               <Link to="/visit" className="w-full sm:w-auto">
-                <Button size="lg" className="w-full">
-                  <CalendarDays className="h-4 w-4" /> Plan Your Visit
+                <Button size="sm" className="w-full px-3 text-xs sm:h-12 sm:px-7 sm:text-base">
+                  <CalendarDays className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                  <span className="truncate">Plan Your Visit</span>
                 </Button>
               </Link>
               <Link to="/visit" className="w-full sm:w-auto">
-                <Button variant="outline" size="lg" className="w-full">
-                  Get Directions
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full px-3 text-xs sm:h-12 sm:px-7 sm:text-base"
+                >
+                  <span className="truncate">Get Directions</span>
                 </Button>
               </Link>
             </div>
