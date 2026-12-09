@@ -19,12 +19,11 @@ interface FloatingNavDockProps {
 export function FloatingNavDock({ items, ariaLabel, className }: FloatingNavDockProps) {
   const { pathname } = useLocation()
 
-  const activeIndex = Math.max(
-    0,
-    items.findIndex((item) =>
-      item.end ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`),
-    ),
+  const matchedIndex = items.findIndex((item) =>
+    item.end ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`),
   )
+  const hasActiveTab = matchedIndex !== -1
+  const activeIndex = hasActiveTab ? matchedIndex : 0
 
   const colPercent = 100 / items.length
   const centerPercent = (activeIndex + 0.5) * colPercent
@@ -40,27 +39,31 @@ export function FloatingNavDock({ items, ariaLabel, className }: FloatingNavDock
       >
         {/* Sliding Curved-Notch Background (clipped cleanly to rounded bar) */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
-          <div
-            style={{ transform: `translateX(${svgTranslatePercent}%)` }}
-            className="absolute inset-y-0 -left-1/2 w-[200%] transition-transform duration-300 ease-out"
-          >
-            <svg
-              viewBox="0 0 800 64"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-              className="h-full w-full"
+          {hasActiveTab ? (
+            <div
+              style={{ transform: `translateX(${svgTranslatePercent}%)` }}
+              className="absolute inset-y-0 -left-1/2 w-[200%] transition-transform duration-300 ease-out"
             >
-              {/* Deep hemisphere cradle centered at x=400 (50% of 800) */}
-              <path
-                d="M 0,0 L 346,0 C 366,0 366,38 400,38 C 434,38 434,0 454,0 L 800,0 L 800,64 L 0,64 Z"
-                fill="var(--brand-red-soft)"
-              />
-            </svg>
-          </div>
+              <svg
+                viewBox="0 0 800 64"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                className="h-full w-full"
+              >
+                {/* Deep hemisphere cradle centered at x=400 (50% of 800) */}
+                <path
+                  d="M 0,0 L 346,0 C 366,0 366,38 400,38 C 434,38 434,0 454,0 L 800,0 L 800,64 L 0,64 Z"
+                  fill="var(--brand-red-soft)"
+                />
+              </svg>
+            </div>
+          ) : (
+            <div className="h-full w-full bg-brand-red-soft" />
+          )}
         </div>
 
         {/* Floating Active Circle */}
-        {ActiveIcon && (
+        {hasActiveTab && ActiveIcon && (
           <div
             style={{ left: `${centerPercent}%` }}
             className="pointer-events-none absolute -top-3.5 z-10 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full bg-card text-primary shadow-[0_6px_18px_rgba(31,23,26,0.16)] transition-all duration-300 ease-out"
