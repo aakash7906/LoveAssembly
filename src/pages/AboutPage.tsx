@@ -43,14 +43,21 @@ export function AboutPage() {
               dedicated ministry team, we gather to worship Jesus Christ, teach Scripture
               practically, pray for one another, and raise the next generation in faith and love.
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link to="/visit">
-                <Button>
-                  <CalendarDays className="h-4 w-4" /> Plan Your Visit
+            <div className="grid grid-cols-2 gap-2 pt-2 sm:flex sm:flex-wrap sm:gap-3">
+              <Link to="/visit" className="w-full sm:w-auto">
+                <Button size="sm" className="w-full px-3 text-xs sm:h-11 sm:px-5 sm:text-sm">
+                  <CalendarDays className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                  <span className="truncate">Plan Your Visit</span>
                 </Button>
               </Link>
-              <Link to="/services">
-                <Button variant="outline">View Weekly Services</Button>
+              <Link to="/services" className="w-full sm:w-auto">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="w-full px-3 text-xs sm:h-11 sm:px-5 sm:text-sm"
+                >
+                  <span className="truncate">Weekly Services</span>
+                </Button>
               </Link>
             </div>
           </div>
