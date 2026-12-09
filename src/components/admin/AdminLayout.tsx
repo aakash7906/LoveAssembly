@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { BarChart3, HeartHandshake, Home, MoreHorizontal, Wallet } from 'lucide-react'
 import { DesktopDeviceFrame } from '@/components/layout/DesktopDeviceFrame'
-import { FloatingNavDock, type NavDockItem } from '@/components/layout/FloatingNavDock'
+import { FloatingNavDock, type NavDockItem } from '@/components/layout/MobileBottomNav'
 
 const ADMIN_TABS: readonly NavDockItem[] = [
   { to: '/admin', label: 'Home', icon: Home, end: true },
