@@ -141,7 +141,7 @@ export function AdminPrayersPage() {
         type="button"
         onClick={() => setAddOpen(true)}
         aria-label="Add prayer request"
-        className="fixed bottom-20 right-4 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105 cursor-pointer lg:bottom-8"
+        className="fixed bottom-24 right-4 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105 cursor-pointer lg:bottom-8"
       >
         <Plus className="h-5 w-5" />
       </button>

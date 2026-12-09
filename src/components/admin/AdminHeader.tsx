@@ -13,7 +13,7 @@ export function AdminHeader({ title, leftSlot, rightSlot }: AdminHeaderProps) {
   const navigate = useNavigate()
 
   return (
-    <section className="hero-surface px-4 pb-6 pt-4 sm:px-6">
+    <section className="hero-surface px-4 pb-4 pt-2.5 sm:px-6">
       <div className="mx-auto flex max-w-2xl items-center justify-between gap-2">
         <div className="w-10">
           {leftSlot ?? (
